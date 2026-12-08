@@ -1,0 +1,12 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "刻度倒计时"
+    },
+    {
+      "name": "app_description",
+      "value": "为每件事设定一个倒计时，把等待变成期待"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "刻度倒计时主模块"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "倒计时任务应用入口"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "刻度倒计时"
+    }
+  ]
+}

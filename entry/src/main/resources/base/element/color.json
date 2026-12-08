@@ -1,0 +1,24 @@
+{
+  "color": [
+    {
+      "name": "primary",
+      "value": "#4F6BFF"
+    },
+    {
+      "name": "bg_page",
+      "value": "#F5F7FB"
+    },
+    {
+      "name": "text_primary",
+      "value": "#1A1D2E"
+    },
+    {
+      "name": "text_secondary",
+      "value": "#8A90A6"
+    },
+    {
+      "name": "card_bg",
+      "value": "#FFFFFF"
+    }
+  ]
+}

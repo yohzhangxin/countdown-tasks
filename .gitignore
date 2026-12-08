@@ -1,0 +1,26 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 本地校验产生的临时文件
+_check.js
+_check*.html
+_check*.png
+_sec*.html
+_sec*.png
+_focus_*.html
+_focus_*.png
+_schedule.html
+_schedule.png
+
+# 编辑器 / 系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# HarmonyOS 构建产物与依赖
+**/build/
+**/.cxx/
+**/oh_modules/
+**/.preview/
