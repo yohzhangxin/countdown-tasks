@@ -1,7 +1,9 @@
 /** 可拖动悬浮框：默认半隐藏在屏幕边缘，点击展开背景色调色菜单 */
 
 import display from '@ohos.display';
-import { BG_COLORS, DEFAULT_BG, PATTERN_NAMES, ThemeStore } from '../data/ThemeStore';
+import {
+  BG_COLORS, DEFAULT_BG, DEFAULT_TASK_CARD_BG, TASK_CARD_COLORS, PATTERN_NAMES, ThemeStore
+} from '../data/ThemeStore';
 
 const BALL_SIZE: number = 56;
 const HALF: number = 28;
@@ -10,6 +12,7 @@ const HALF: number = 28;
 export struct FloatingBall {
   @StorageLink('appBackgroundColor') bgColor: string = DEFAULT_BG;
   @StorageLink('appBackgroundPattern') patternIndex: number = 0;
+  @StorageLink('taskCardBackgroundColor') taskCardColor: string = DEFAULT_TASK_CARD_BG;
   @State x: number = 0;
   @State y: number = 0;
   @State menuOpen: boolean = false;
@@ -58,7 +61,7 @@ export struct FloatingBall {
   }
 
   private menuY(): number {
-    return Math.max(16, Math.min(this.y - 30, this.screenH - 340));
+    return Math.max(16, Math.min(this.y - 30, this.screenH - 490));
   }
 
   private async pickColor(color: string): Promise<void> {
@@ -67,6 +70,10 @@ export struct FloatingBall {
 
   private async pickPattern(index: number): Promise<void> {
     await ThemeStore.getInstance().setPattern(index);
+  }
+
+  private async pickTaskCardColor(color: string): Promise<void> {
+    await ThemeStore.getInstance().setTaskCardColor(color);
   }
 
   @Builder
@@ -88,6 +95,29 @@ export struct FloatingBall {
     .height(40)
     .onClick(() => {
       this.pickColor(color);
+    })
+  }
+
+  @Builder
+  TaskCardColorDot(color: string) {
+    Stack() {
+      Circle()
+        .width(34)
+        .height(34)
+        .fill(color)
+        .stroke({ width: 1, color: '#E8EDFF' })
+      if (this.taskCardColor === color) {
+        Circle()
+          .width(39)
+          .height(39)
+          .fill('#00000000')
+          .stroke({ width: 2, color: '#4F6BFF' })
+      }
+    }
+    .width(40)
+    .height(40)
+    .onClick(() => {
+      this.pickTaskCardColor(color);
     })
   }
 
@@ -182,6 +212,41 @@ export struct FloatingBall {
             this.ColorDot(BG_COLORS[7])
           }
           .margin({ top: 8 })
+
+          Row()
+            .width('100%')
+            .height(1)
+            .backgroundColor('#E8EDFF')
+            .margin({ top: 12, bottom: 2 })
+
+          Column() {
+            Text('任务卡片背景色')
+              .fontSize(13)
+              .fontWeight(FontWeight.Medium)
+              .fontColor('#1A1D2E')
+            Text('修改任务卡片的底色')
+              .fontSize(11)
+              .fontColor('#8A90A6')
+              .margin({ top: 2 })
+          }
+          .alignItems(HorizontalAlign.Start)
+          .width('100%')
+
+          Row({ space: 8 }) {
+            this.TaskCardColorDot(TASK_CARD_COLORS[0])
+            this.TaskCardColorDot(TASK_CARD_COLORS[1])
+            this.TaskCardColorDot(TASK_CARD_COLORS[2])
+            this.TaskCardColorDot(TASK_CARD_COLORS[3])
+          }
+          .margin({ top: 8 })
+
+          Row({ space: 8 }) {
+            this.TaskCardColorDot(TASK_CARD_COLORS[4])
+            this.TaskCardColorDot(TASK_CARD_COLORS[5])
+            this.TaskCardColorDot(TASK_CARD_COLORS[6])
+            this.TaskCardColorDot(TASK_CARD_COLORS[7])
+          }
+          .margin({ top: 6 })
 
           Row()
             .width('100%')

@@ -397,6 +397,10 @@
         <div class="fm-sub">选择软件整体背景色</div>
         <div class="fm-colors" id="fmColors"></div>
         <div class="fm-divider"></div>
+        <div class="fm-sec-title">任务卡片背景色</div>
+        <div class="fm-sec-sub">修改任务卡片的底色</div>
+        <div class="fm-colors" id="fmTaskColors"></div>
+        <div class="fm-divider"></div>
         <div class="fm-sec-title">背景图案</div>
         <div class="fm-sec-sub" id="fmPatternName">当前：无图案</div>
         <div class="fm-patterns" id="fmPatterns"></div>
@@ -494,7 +498,7 @@ function renderList(){
     const tag=remain<=0?'已结束':(remain<HOUR?'即将到达':'进行中');
     const tc=remain<=0?'#8A90A6':(remain<HOUR?'#FF5A5F':'#2BC48A');
     const color=COLORS[t.themeIndex%COLORS.length];
-    return '<div class="task-card" data-id="'+t.id+'" onclick="openDetail(\''+t.id+'\')">'+
+    return '<div class="task-card" style="background:'+(localStorage.getItem('countdown_task_card_color')||TASK_CARD_COLORS[0])+'" data-id="'+t.id+'" onclick="openDetail(\''+t.id+'\')">'+
       '<div class="stripe" style="background:'+color+'"></div>'+
       '<div class="task-body"><div class="task-row"><div class="task-name">'+esc(t.title)+'</div>'+
       '<div class="tag" style="color:'+tc+';background:'+tc+'1A">'+tag+'</div></div>'+
@@ -523,7 +527,7 @@ function renderSchedule(){
   document.getElementById('selCount').textContent='当天 '+dayTasks.length+' 个任务';
   document.getElementById('quadGrid').innerHTML=QUADS.map((q,i)=>{
     const list=dayTasks.filter(t=>quadrantOf(t)===i).sort((a,b)=>a.targetTime-b.targetTime);
-    const rows=list.length?list.map(t=>'<div class="q-task" onclick="openDetailFromSchedule(\''+t.id+'\')">'+
+    const rows=list.length?list.map(t=>'<div class="q-task" style="background:'+(localStorage.getItem('countdown_task_card_color')||TASK_CARD_COLORS[0])+';border:1px solid #E8EDFF" onclick="openDetailFromSchedule(\''+t.id+'\')">'+
       '<span class="q-time">'+timeOf(t.targetTime)+'</span>'+
       '<div class="q-name-wrap"><span class="q-name">'+esc(t.title)+'</span>'+
       (focusTotal(t)>0?'<span class="q-focus">专注 '+fmtFocus(focusTotal(t))+'</span>':'')+'</div>'+
@@ -820,6 +824,7 @@ function resetDemo(){tasks=seed();save();weekToday();switchTab('list')}
 
 /* 悬浮框：可拖动、默认半隐藏、点击展开背景色调色菜单 */
 const BG_COLORS=['#F5F7FB','#FFFFFF','#FDF8E7','#EAF7EE','#E9F3FF','#F3EDFF','#FFF0F3','#EDF1F7'];
+const TASK_CARD_COLORS=['#FFFFFF','#FDF8E7','#EAF7EE','#E9F3FF','#F3EDFF','#FFF0F3','#EDF1F7','#FFF6E8'];
 const PATTERNS=[
   {name:'无图案',file:''},
   {name:'网格',file:'images/patterns/pattern_grid.png'},
@@ -838,7 +843,7 @@ function applyFb(){
   const sw=screenEl().clientWidth, sh=screenEl().clientHeight;
   menu.style.left=(fb.x>sw/2? fb.x-222 : fb.x+70)+'px';
   menu.style.right='auto';
-  menu.style.top=Math.max(12,Math.min(fb.y-30,sh-320))+'px';
+  menu.style.top=Math.max(12,Math.min(fb.y-30,sh-490))+'px';
 }
 function snapFb(){
   const sw=screenEl().clientWidth;
@@ -855,6 +860,17 @@ function setAppBg(c){
   screenEl().style.background=c;
   localStorage.setItem('countdown_bg_color',c);
   renderFloatColors();
+}
+function renderFloatTaskColors(){
+  const cur=localStorage.getItem('countdown_task_card_color')||TASK_CARD_COLORS[0];
+  document.getElementById('fmTaskColors').innerHTML=TASK_CARD_COLORS.map(c=>
+    '<div class="fm-dot'+(c===cur?' sel':'')+'" style="background:'+c+';box-shadow:0 0 0 1px #E8EDFF" title="'+c+'" onclick="setTaskCardBg(\''+c+'\')"></div>').join('');
+}
+function setTaskCardBg(c){
+  localStorage.setItem('countdown_task_card_color',c);
+  renderFloatTaskColors();
+  renderList();
+  renderSchedule();
 }
 function renderFloatPatterns(){
   const cur=parseInt(localStorage.getItem('countdown_bg_pattern')||'0',10);
@@ -877,7 +893,7 @@ function initFloat(){
   const pat=PATTERNS[isNaN(savedP)||savedP<0||savedP>=PATTERNS.length?0:savedP];
   sc.style.backgroundImage=pat.file?'url('+pat.file+')':'none';
   fb.x=sc.clientWidth-28;fb.y=sc.clientHeight*0.55;
-  applyFb();renderFloatColors();renderFloatPatterns();
+  applyFb();renderFloatColors();renderFloatTaskColors();renderFloatPatterns();
   ball.addEventListener('pointerdown',e=>{
     fb.dragging=true;fb.moved=false;
     fb.ox=e.clientX-fb.x;fb.oy=e.clientY-fb.y;

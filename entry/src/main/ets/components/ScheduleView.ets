@@ -10,6 +10,7 @@ export struct ScheduleView {
   @Prop tasks: TaskItem[] = [];
   @State weekAnchor: number = Date.now();
   @State selectedDay: number = TimeUtil.startOfDay(Date.now());
+  @StorageLink('taskCardBackgroundColor') taskCardColor: string = '#FFFFFF';
   private taskImages: Resource[] = [
     $r('app.media.lxh_1'),
     $r('app.media.lxh_2'),
@@ -105,7 +106,8 @@ export struct ScheduleView {
         }
         .width('100%')
         .padding({ left: 8, right: 6, top: 8, bottom: 8 })
-        .backgroundColor('#F7F8FC')
+        .backgroundColor(this.taskCardColor)
+        .border({ width: 1, color: '#E8EDFF', style: BorderStyle.Solid })
         .borderRadius(10)
         .margin({ top: 6 })
         .onClick(() => {

@@ -19,6 +19,7 @@ struct Index {
   @State currentTab: number = 0;
   @StorageLink('appBackgroundColor') bgColor: string = '#F5F7FB';
   @StorageLink('appBackgroundPattern') patternIndex: number = 0;
+  @StorageLink('taskCardBackgroundColor') taskCardColor: string = '#FFFFFF';
   private store: TaskStore = TaskStore.getInstance();
   private timer: number = 0;
   private taskImages: Resource[] = [
@@ -207,7 +208,7 @@ struct Index {
         .margin({ right: 8 })
     }
     .width('100%')
-    .backgroundColor('#FFFFFF')
+    .backgroundColor(this.taskCardColor)
     .borderRadius(16)
     .shadow({ radius: 10, color: '#1A1D2E0D', offsetX: 0, offsetY: 4 })
     .onClick(() => {
