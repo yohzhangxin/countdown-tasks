@@ -8,6 +8,7 @@ import { THEME_COLORS, PAGE_DETAIL } from '../common/Constants';
 import { AddTaskDialog } from '../components/AddTaskDialog';
 import { FloatingBall } from '../components/FloatingBall';
 import { ScheduleView } from '../components/ScheduleView';
+import { PlanView } from '../components/PlanView';
 import { ThemeStore } from '../data/ThemeStore';
 
 @Entry
@@ -414,6 +415,11 @@ struct Index {
           ScheduleView({ tasks: this.tasks })
         }
         .tabBar(this.TabItem('▦', '日程表', 1))
+
+        TabContent() {
+          PlanView({ tasks: this.tasks })
+        }
+        .tabBar(this.TabItem('◫', '视图', 2))
       }
       .width('100%')
       .height('100%')

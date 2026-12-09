@@ -251,6 +251,64 @@
   .quad-pick b{font-size:12px;display:block}
   .quad-pick small{font-size:10px;color:var(--muted);display:block;margin-top:3px}
 
+  /* 计划视图（月 / 周 / 日） */
+  .plan-body{flex:1;min-height:0;display:flex;flex-direction:column}
+  .vseg{display:flex;gap:4px;padding:10px 20px 6px;flex:none}
+  .vseg div{flex:1;text-align:center;padding:8px;border-radius:10px;background:#E8EDFF;color:var(--primary);font-size:13px;cursor:pointer;font-weight:600}
+  .vseg div.sel{background:var(--primary);color:#fff}
+  .cal-nav{display:flex;align-items:center;gap:12px;padding:6px 20px 8px;flex:none}
+  .cal-nav .arw{width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--primary);cursor:pointer;border-radius:8px}
+  .cal-nav .arw:hover{background:#E8EDFF}
+  .cal-nav .title{flex:1;text-align:center;font-size:15px;font-weight:800}
+  .cal-nav .today{font-size:12px;color:var(--primary);background:#E8EDFF;padding:6px 10px;border-radius:12px;cursor:pointer}
+  .cal-weekhead{display:flex;gap:3px;padding:2px 15px 6px;flex:none}
+  .cal-weekhead span{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+  .month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:0 12px;flex:none}
+  .mcell{height:64px;background:#fff;border-radius:8px;padding:5px 2px 3px;display:flex;flex-direction:column;align-items:center;cursor:pointer;overflow:hidden}
+  .mcell.out{opacity:.55}
+  .mcell.sel{background:var(--primary)}
+  .mcell .dn{font-size:13px;font-weight:600;color:var(--text)}
+  .mcell.sel .dn{color:#fff;font-weight:800}
+  .mcell.today .dn{text-decoration:underline}
+  .mchip{width:100%;max-width:48px;font-size:8px;color:#fff;text-align:center;border-radius:4px;padding:2px 1px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mcell.sel .more{color:rgba(255,255,255,.85)}
+  .more{font-size:8px;color:var(--muted);margin-top:2px}
+  .week-cal{display:flex;gap:4px;padding:0 14px 8px;height:154px;flex:none}
+  .wcell{flex:1;background:#fff;border-radius:10px;padding:8px 3px;display:flex;flex-direction:column;align-items:center;cursor:pointer;overflow:hidden}
+  .wcell.sel{background:var(--primary)}
+  .wcell .wd,.wcell .more{font-size:10px;color:var(--muted)}
+  .wcell.sel .wd,.wcell.sel .more{color:rgba(255,255,255,.85)}
+  .wcell .dn{font-size:16px;font-weight:700;margin-top:2px}
+  .wcell.sel .dn{color:#fff}
+  .wcell .chips{width:100%;margin-top:6px;display:flex;flex-direction:column;align-items:center}
+  .wcell .mchip{max-width:46px}
+  .day-nav{display:flex;align-items:center;gap:12px;padding:8px 20px 10px;flex:none}
+  .day-nav .arw{width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--primary);cursor:pointer;border-radius:8px}
+  .day-nav .arw:hover{background:#E8EDFF}
+  .day-nav .title{flex:1;text-align:center}
+  .day-nav .title b{font-size:17px}
+  .day-nav .title small{display:block;font-size:10px;color:var(--primary);margin-top:2px}
+  .day-nav .today{font-size:12px;color:var(--primary);background:#E8EDFF;padding:6px 10px;border-radius:12px;cursor:pointer}
+  .plan-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+  .plan-scroll::-webkit-scrollbar{display:none}
+  .plan-caption{display:flex;justify-content:space-between;align-items:center;padding:8px 20px}
+  .plan-caption b{font-size:14px}
+  .plan-caption small{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+  .plan-caption .count{font-size:12px;color:var(--primary);background:#E8EDFF;padding:6px 10px;border-radius:12px}
+  .q-sec{margin:0 16px 10px;padding:10px;border-radius:14px}
+  .q-sec-head{display:flex;align-items:center;gap:6px}
+  .q-sec-head b{font-size:13px}
+  .q-sec-head .hint{font-size:10px;margin-left:6px}
+  .q-sec-head .cnt{margin-left:auto;font-size:11px;color:var(--muted)}
+  .q-row{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:8px;margin-top:6px;cursor:pointer}
+  .q-row .stripe{width:4px;height:42px;border-radius:2px;flex:none}
+  .q-row .tm{font-size:11px;color:var(--muted)}
+  .q-row .wrap{flex:1;min-width:0}
+  .q-row .name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .q-row .fc{font-size:10px;color:var(--muted);margin-top:2px}
+  .q-row img{width:24px;height:24px;object-fit:contain}
+  .q-none{font-size:11px;color:#B7BDCC;text-align:center;padding:12px 0 6px}
+
   /* 侧栏说明 */
   .side{width:320px;flex:none}
   .side h1{font-size:26px;line-height:1.35;letter-spacing:.3px}
@@ -333,10 +391,25 @@
         <div class="quad-scroll"><div class="quad-grid" id="quadGrid"></div></div>
       </div>
 
+      <!-- 计划视图 -->
+      <div class="page" id="pagePlan">
+        <div class="sched-head">
+          <h2>计划</h2>
+          <p>月 / 周 / 日，任务按四象限着色</p>
+        </div>
+        <div class="vseg" id="viewSwitch">
+          <div class="sel" id="vsMonth" onclick="setPlanMode('month')">月视图</div>
+          <div id="vsWeek" onclick="setPlanMode('week')">周视图</div>
+          <div id="vsDay" onclick="setPlanMode('day')">日视图</div>
+        </div>
+        <div class="plan-body" id="planBody"></div>
+      </div>
+
       <!-- 底部 Tab -->
       <div class="tabbar" id="tabbar">
         <div class="tab active" id="tabList" onclick="switchTab('list')"><i>◷</i><span>倒计时</span></div>
         <div class="tab" id="tabSchedule" onclick="switchTab('schedule')"><i>▦</i><span>日程表</span></div>
+        <div class="tab" id="tabPlan" onclick="switchTab('plan')"><i>◫</i><span>视图</span></div>
       </div>
 
       <!-- 任务弹窗 -->
@@ -418,7 +491,9 @@
       <li>任务内子项：添加、勾选、删除，进度自动统计</li>
       <li>任务编辑与删除，本地持久化存储</li>
       <li>日程表：按周切换、选日期，四象限查看当天任务</li>
-      <li>底部 Tab 切换，日程表页只读不新建</li>
+      <li>视图页：月 / 周 / 日三种粒度，日历中直接列出当日任务</li>
+      <li>四象限统一配色：红 / 蓝 / 橙 / 灰填充任务背景</li>
+      <li>底部 Tab 切换，日程表与视图页只读不新建</li>
       <li>专注计时：倒计时/正计时、自定义时长，实际时长记录到任务</li>
     </ul>
     <div class="hint">原型用于预览交互与视觉效果；左侧手机内可直接操作。完整的鸿蒙原生工程源码在 <b>CountdownTasks/</b> 目录，可导入 DevEco Studio 编译运行。</div>
@@ -443,6 +518,7 @@ let form={title:'',note:'',quadrant:1,theme:0,quick:2,custom:false,date:null};
 let editing=false, pendingConfirm=null, subInputValue='';
 let activeTab='list', detailFrom='list', schedAnchor=Date.now();
 let selDay=(function(){const d=new Date();d.setHours(0,0,0,0);return d.getTime()})();
+let planMode='month', planMonth=Date.now(), planWeek=Date.now(), planDay=selDay;
 
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function save(){localStorage.setItem(KEY,JSON.stringify(tasks))}
@@ -481,6 +557,94 @@ function timeOf(ts){const d=new Date(ts);return pad(d.getHours())+':'+pad(d.getM
 function focusTotal(t){return (t.focusRecords||[]).reduce((s,r)=>s+(r.duration||0),0)}
 function fmtFocus(ms){if(!ms)return '';const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return (h?h+'小时':'')+(m||h?m+'分':'')+sec+'秒'}
 function clockFmt(ms){const s=Math.max(0,Math.floor(ms/1000));return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)}
+function monthLabel(ts){const d=new Date(ts);return d.getFullYear()+'年'+(d.getMonth()+1)+'月'}
+function monthDays(anchor){const d=new Date(anchor);d.setDate(1);d.setHours(0,0,0,0);d.setDate(1-((d.getDay()+6)%7));const out=[];for(let i=0;i<42;i++){out.push(d.getTime());d.setDate(d.getDate()+1)}return out}
+function shiftMonth(anchor,delta){const d=new Date(anchor);d.setDate(1);d.setHours(0,0,0,0);d.setMonth(d.getMonth()+delta);return d.getTime()}
+function shiftMonthDay(anchor,delta){const d=new Date(anchor);const day=d.getDate();d.setDate(1);d.setHours(0,0,0,0);d.setMonth(d.getMonth()+delta);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return d.getTime()}
+function inPlanMonth(day){const a=new Date(planMonth),d=new Date(day);return a.getFullYear()===d.getFullYear()&&a.getMonth()===d.getMonth()}
+function planDayTasks(day){return tasks.filter(t=>sameDay(t.targetTime,day)).sort((a,b)=>a.targetTime-b.targetTime)}
+function taskChip(t){const q=QUADS[quadrantOf(t)];return '<div class="mchip" style="background:'+q.color+'" title="'+esc(t.title)+'">'+esc(t.title)+'</div>'}
+function qSection(day,qi){
+  const q=QUADS[qi];
+  const list=planDayTasks(day).filter(t=>quadrantOf(t)===qi);
+  const card=localStorage.getItem('countdown_task_card_color')||TASK_CARD_COLORS[0];
+  const rows=list.length?list.map(t=>'<div class="q-row" style="background:'+card+';border:1px solid '+q.color+'66" onclick="openDetailFromPlan(\''+t.id+'\')">'+
+    '<div class="stripe" style="background:'+q.color+'"></div>'+
+    '<span class="tm">'+timeOf(t.targetTime)+'</span>'+
+    '<div class="wrap"><div class="name">'+esc(t.title)+'</div>'+
+    (focusTotal(t)>0?'<div class="fc">专注 '+fmtFocus(focusTotal(t))+'</div>':'')+'</div>'+
+    '<img src="images/lxh_'+((t.themeIndex%6)+1)+'.png" alt=""></div>').join('')
+    :'<div class="q-none">暂无任务</div>';
+  return '<div class="q-sec" style="background:'+q.color+'14;border:1px solid '+q.color+'33">'+
+    '<div class="q-sec-head"><span class="q-tag" style="background:'+q.color+'">'+q.short+'</span>'+
+    '<b>'+q.name+'</b><span class="hint" style="color:'+q.color+'">'+q.hint+'</span>'+
+    '<span class="cnt">'+list.length+' 项</span></div>'+rows+'</div>';
+}
+function dayPlanHtml(){
+  const wd=['日','一','二','三','四','五','六'];
+  return '<div class="plan-caption"><div><b>'+shortDate(planDay)+' · 周'+wd[new Date(planDay).getDay()]+'</b><small>按四象限查看当日计划</small></div>'+
+    '<span class="count">共 '+planDayTasks(planDay).length+' 项</span></div>'+
+    '<div class="plan-scroll">'+QUADS.map((q,i)=>qSection(planDay,i)).join('')+'</div>';
+}
+function planNavHtml(title){
+  return '<div class="cal-nav"><div class="arw" onclick="shiftPlanNav(-1)">‹</div><div class="title">'+title+'</div>'+
+    '<div class="arw" onclick="shiftPlanNav(1)">›</div><div class="today" onclick="planToday()">今天</div></div>';
+}
+function dayNavHtml(){
+  const d=new Date(planDay),wd=['日','一','二','三','四','五','六'];
+  return '<div class="day-nav"><div class="arw" onclick="shiftPlanNav(-1)">‹</div>'+
+    '<div class="title"><b>'+shortDate(planDay)+' · 周'+wd[d.getDay()]+'</b>'+
+    (sameDay(planDay,Date.now())?'<small>今天</small>':'')+'</div>'+
+    '<div class="arw" onclick="shiftPlanNav(1)">›</div><div class="today" onclick="planToday()">今天</div></div>';
+}
+function renderPlan(){
+  const body=document.getElementById('planBody');
+  ['Month','Week','Day'].forEach((m,i)=>{
+    document.getElementById('vs'+m).classList.toggle('sel',['month','week','day'][i]===planMode);
+  });
+  if(planMode==='month'){
+    const days=monthDays(planMonth);
+    let rows='';
+    for(let i=0;i<42;i+=7){
+      rows+='<div class="month-grid" style="margin-bottom:3px">'+days.slice(i,i+7).map(day=>{
+        const list=planDayTasks(day);
+        return '<div class="mcell'+(sameDay(day,planDay)?' sel':'')+(inPlanMonth(day)?' out':'')+(sameDay(day,Date.now())?' today':'')+'" onclick="pickPlanDay('+day+')">'+
+          '<div class="dn">'+new Date(day).getDate()+'</div>'+
+          list.slice(0,2).map(taskChip).join('')+
+          (list.length>2?'<div class="more">+'+(list.length-2)+'</div>':'')+'</div>';
+      }).join('')+'</div>';
+    }
+    body.innerHTML=planNavHtml(monthLabel(planMonth))+
+      '<div class="cal-weekhead">'+['一','二','三','四','五','六','日'].map(w=>'<span>'+w+'</span>').join('')+'</div>'+
+      rows+dayPlanHtml();
+  }else if(planMode==='week'){
+    const days=weekDays(planWeek),wd=['日','一','二','三','四','五','六'];
+    body.innerHTML=planNavHtml(TimeUtilWeekRange(days))+
+      '<div class="week-cal">'+days.map(day=>{
+        const list=planDayTasks(day);
+        return '<div class="wcell'+(sameDay(day,planDay)?' sel':'')+'" onclick="pickPlanDay('+day+')">'+
+          '<div class="wd">'+wd[new Date(day).getDay()]+'</div><div class="dn">'+new Date(day).getDate()+'</div>'+
+          '<div class="chips">'+list.slice(0,4).map(taskChip).join('')+
+          (list.length>4?'<div class="more">+'+(list.length-4)+'</div>':'')+'</div></div>';
+      }).join('')+'</div>'+dayPlanHtml();
+  }else{
+    body.innerHTML=dayNavHtml()+dayPlanHtml();
+  }
+}
+function TimeUtilWeekRange(days){
+  const a=new Date(days[0]),b=new Date(days[6]);
+  return (a.getMonth()+1)+'月'+a.getDate()+'日 - '+(b.getMonth()+1)+'月'+b.getDate()+'日';
+}
+function setPlanMode(m){planMode=m;renderPlan()}
+function pickPlanDay(ts){planDay=dayStart(ts);planMonth=ts;planWeek=ts;renderPlan()}
+function shiftPlanNav(d){
+  if(planMode==='month'){planMonth=shiftMonth(planMonth,d);planDay=shiftMonthDay(planDay,d)}
+  else if(planMode==='week'){planWeek+=d*7*DAY;planDay+=d*7*DAY}
+  else{planDay+=d*DAY;planWeek=planDay;planMonth=planDay}
+  renderPlan();
+}
+function planToday(){const today=dayStart(Date.now());planDay=today;planWeek=today;planMonth=today;renderPlan()}
+function openDetailFromPlan(id){openDetailFrom(id,'plan')}
 
 function renderList(){
   const running=tasks.filter(t=>t.targetTime>now).sort((a,b)=>a.targetTime-b.targetTime);
@@ -607,17 +771,21 @@ function switchTab(which){
   document.getElementById('pageFocus').classList.remove('active');
   document.getElementById('pageList').classList.toggle('active',which==='list');
   document.getElementById('pageSchedule').classList.toggle('active',which==='schedule');
+  document.getElementById('pagePlan').classList.toggle('active',which==='plan');
   document.getElementById('pageDetail').classList.remove('active');
   document.getElementById('tabbar').style.display='flex';
   document.getElementById('tabList').classList.toggle('active',which==='list');
   document.getElementById('tabSchedule').classList.toggle('active',which==='schedule');
-  if(which==='list')renderList();else renderSchedule();
+  document.getElementById('tabPlan').classList.toggle('active',which==='plan');
+  if(which==='list')renderList();else if(which==='schedule')renderSchedule();else renderPlan();
 }
 function goList(){
   document.getElementById('pageDetail').classList.remove('active');
   document.getElementById('tabbar').style.display='flex';
   if(detailFrom==='schedule'){
     document.getElementById('pageSchedule').classList.add('active');renderSchedule();
+  }else if(detailFrom==='plan'){
+    document.getElementById('pagePlan').classList.add('active');renderPlan();
   }else{
     document.getElementById('pageList').classList.add('active');renderList();
   }
@@ -630,6 +798,7 @@ function openDetailFrom(id,from){
   currentId=id;subInputValue='';
   document.getElementById('pageList').classList.remove('active');
   document.getElementById('pageSchedule').classList.remove('active');
+  document.getElementById('pagePlan').classList.remove('active');
   document.getElementById('pageDetail').classList.add('active');
   document.getElementById('tabbar').style.display='none';
   document.getElementById('detailScroll').scrollTop=0;
@@ -789,6 +958,7 @@ function submitForm(){
   save();closeSheet();
   if(editing)renderDetail();else renderList();
   if(activeTab==='schedule')renderSchedule();
+  if(activeTab==='plan')renderPlan();
 }
 
 /* 子项操作 */
@@ -820,7 +990,7 @@ function askDeleteTask(){
     tasks=tasks.filter(x=>x.id!==currentId);save();goList();
   });
 }
-function resetDemo(){tasks=seed();save();weekToday();switchTab('list')}
+function resetDemo(){tasks=seed();save();weekToday();planToday();switchTab('list')}
 
 /* 悬浮框：可拖动、默认半隐藏、点击展开背景色调色菜单 */
 const BG_COLORS=['#F5F7FB','#FFFFFF','#FDF8E7','#EAF7EE','#E9F3FF','#F3EDFF','#FFF0F3','#EDF1F7'];
@@ -871,6 +1041,7 @@ function setTaskCardBg(c){
   renderFloatTaskColors();
   renderList();
   renderSchedule();
+  renderPlan();
 }
 function renderFloatPatterns(){
   const cur=parseInt(localStorage.getItem('countdown_bg_pattern')||'0',10);
@@ -917,7 +1088,7 @@ function initFloat(){
 
 /* 初始化 */
 tasks=load();save();
-renderList();renderSchedule();tick();
+renderList();renderSchedule();renderPlan();tick();
 initFloat();
 setInterval(tick,1000);
 </script>

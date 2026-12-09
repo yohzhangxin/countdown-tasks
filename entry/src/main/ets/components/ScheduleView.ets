@@ -107,7 +107,7 @@ export struct ScheduleView {
         .width('100%')
         .padding({ left: 8, right: 6, top: 8, bottom: 8 })
         .backgroundColor(this.taskCardColor)
-        .border({ width: 1, color: '#E8EDFF', style: BorderStyle.Solid })
+        .border({ width: 1, color: QUADRANT_COLORS[quadrant] + '66', style: BorderStyle.Solid })
         .borderRadius(10)
         .margin({ top: 6 })
         .onClick(() => {
@@ -125,7 +125,8 @@ export struct ScheduleView {
     .layoutWeight(1)
     .constraintSize({ minHeight: 130 })
     .padding(10)
-    .backgroundColor('#FFFFFF')
+    .backgroundColor(QUADRANT_COLORS[quadrant] + '12')
+    .border({ width: 1, color: QUADRANT_COLORS[quadrant] + '33', style: BorderStyle.Solid })
     .borderRadius(14)
     .alignItems(HorizontalAlign.Start)
   }

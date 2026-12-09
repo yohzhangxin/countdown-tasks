@@ -100,6 +100,47 @@ export class TimeUtil {
     return labels[new Date(ts).getDay()];
   }
 
+  /** 以周一为首日，返回当月所在 6 周共 42 天的 00:00 时间戳 */
+  static monthDays(anchor: number): number[] {
+    const d: Date = new Date(anchor);
+    d.setDate(1);
+    d.setHours(0, 0, 0, 0);
+    d.setDate(1 - ((d.getDay() + 6) % 7));
+    const days: number[] = [];
+    for (let i: number = 0; i < 42; i++) {
+      days.push(d.getTime());
+      d.setDate(d.getDate() + 1);
+    }
+    return days;
+  }
+
+  /** 月份加减，返回目标月 1 号 00:00 的时间戳 */
+  static shiftMonth(anchor: number, delta: number): number {
+    const d: Date = new Date(anchor);
+    d.setDate(1);
+    d.setHours(0, 0, 0, 0);
+    d.setMonth(d.getMonth() + delta);
+    return d.getTime();
+  }
+
+  /** 月份加减并尽量保留原来的「几号」，例如 1月31日 → 2月28日 */
+  static shiftMonthDay(anchor: number, delta: number): number {
+    const d: Date = new Date(anchor);
+    const day: number = d.getDate();
+    d.setDate(1);
+    d.setHours(0, 0, 0, 0);
+    d.setMonth(d.getMonth() + delta);
+    const lastDay: number = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    d.setDate(Math.min(day, lastDay));
+    return d.getTime();
+  }
+
+  /** 月份标题：2026年12月 */
+  static monthLabel(ts: number): string {
+    const d: Date = new Date(ts);
+    return `${d.getFullYear()}年${d.getMonth() + 1}月`;
+  }
+
   /** 一周范围：12月7日 - 12月13日 */
   static weekRange(days: number[]): string {
     if (days.length === 0) {
